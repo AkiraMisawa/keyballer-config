@@ -17,6 +17,7 @@ roBa（ZMK）のキーマップを移植したもので、Mac / Windows を自�
 
 - レイヤーは4枚：ベース、記号（Tab 長押し）、数字・カーソル（Space / Enter 長押し）、ファンクション（K・'・Esc 長押し。この間ボールはスクロール）
 - ベースの `,` `.` の位置が左右クリックで、`,` `.` `\` はコンボで入力
+- 左下のキーは右 GUI：Windows では Win キー、Mac では Cmd、Mac から Citrix で Windows につないだときも Win キー（Citrix は右 Command を Win キーとして送るため）
 - Mac：Q 長押しで Cmd、左下2・3番目はタップで英数／かな・長押しで Option、ボールのスクロールは反転
 - L3 のスクリーンショットキー：Mac は Shift+Cmd+4 / Shift+Cmd+3、Windows は Win+Shift+S
 - UK モード：L3 の右下のキーで切り替え（電源を入れたときはオフ。オンの間は OLED に「UK」と出ます）。キーボード配列が UK（Windows の「英国」、Linux の「gb」）のコンピュータ向けで、`@` `"` `#` `~` `\` `|` を US 配列と同じ文字が出るように送ります

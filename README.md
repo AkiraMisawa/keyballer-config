@@ -17,6 +17,7 @@ A port of the roBa (ZMK) keymap. It detects Mac or Windows and switches on its o
 
 - Four layers: base, symbols (hold Tab), numbers and cursor (hold Space or Enter), and function (hold K, ' or Esc; the ball scrolls while it is held)
 - Left and right click sit where `,` and `.` are on the base layer; `,` `.` `\` are typed with combos
+- The bottom-left key is the right GUI key: the Windows key on Windows, Cmd on Mac, and the Windows key again in Citrix on a Mac (Citrix sends the right Command key as the Windows key)
 - On Mac: holding Q gives Cmd; the second and third left thumb-row keys type 英数 / かな (Eisu / Kana) on tap and act as Option when held; ball scrolling is reversed
 - Screenshot keys on layer 3: Shift+Cmd+4 / Shift+Cmd+3 on Mac, Win+Shift+S on Windows
 - UK mode: the bottom-right key on layer 3 turns it on and off (off at power-up; the OLED shows "UK" while it is on). For a computer set to the UK keyboard layout (Windows "United Kingdom", Linux "gb"): `@` `"` `#` `~` `\` `|` are sent so they come out as on the US layout
