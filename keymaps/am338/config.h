@@ -23,7 +23,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define TAP_CODE_DELAY 5
 
 #define KEYBALL_CPI_DEFAULT 700
-#define KEYBALL_SCROLL_DIV_DEFAULT 4
+#define KEYBALL_SCROLL_DIV_DEFAULT 5
 
 // Keyballer's stamps of the defaults above and of the LED settings and
 // effects, which let new defaults win after flashing (keymap.c,
