@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "source": {
+    "repository": "AkiraMisawa/keyballer-config",
+    "sha": "16f92467a191b47f3f208bdf0103417c3a3f6b3e",
+    "ref": "refs/heads/main"
+  },
+  "run": {
+    "id": 48622189022,
+    "url": "https://github.com/AkiraMisawa/keyballer-config/actions/runs/48622189022"
+  },
+  "built_at": "2026-12-10T18:58:48Z",
+  "builds": [
+    {
+      "id": "keyballplus",
+      "name": "Keyball+",
+      "keyboard": "keyball/keyballplus",
+      "keymap": "am338",
+      "file": "keyballplus.hex",
+      "format": "hex",
+      "size": 28266,
+      "max_size": 28672,
+      "leds": true,
+      "processor": "atmega32u4",
+      "bootloader": "caterina",
+      "split": true,
+      "view": "keyballplus.view.json",
+      "sha256": "f62e064a239b389c3220556ea521554c5fd2ac41f5890777807313f96fc228ad",
+      "view_sha256": "6c064ffe25edc6bc8e81ca7c9967b3b900b42d5a917417bf6b2b411d2ff3aa3f"
+    },
+    {
+      "id": "keyball39",
+      "name": "Keyball39",
+      "keyboard": "keyball/keyball39",
+      "keymap": "am338",
+      "file": "keyball39.hex",
+      "format": "hex",
+      "size": 24796,
+      "max_size": 28672,
+      "processor": "atmega32u4",
+      "bootloader": "caterina",
+      "split": true,
+      "view": "keyball39.view.json",
+      "sha256": "5985f91f23fad5c099cc5b965076efa6568948f7ad755ebc3431cf23862bf358",
+      "view_sha256": "dbfa1aa5c0a97fb49f1add81f050246326b20d4051d8395581a179c47454cc67"
+    }
+  ]
+}
