@@ -709,12 +709,14 @@ void oledkit_render_logo_user(void)
   }
 }
 
-// Keyball's oledkit turns the secondary half's OLED by 180 degrees, which
-// shows ミサワ upside down on the left half. Like the info on the right half,
-// it reads the right way up unturned.
+// Each OLED's direction follows its half, not the USB cable: turned by 180
+// degrees on the right half, as Keyball's oledkit turns the secondary half,
+// and unturned on the left half, so that ミサワ and the info read the right way
+// from the seat whichever half has the cable. Keyball+ and Keyball39 tell the
+// halves apart in hardware (SPLIT_HAND_MATRIX_GRID).
 oled_rotation_t oled_init_user(oled_rotation_t rotation)
 {
-  return rotation;
+  return is_keyboard_left() ? OLED_ROTATION_0 : OLED_ROTATION_180;
 }
 
 void oledkit_render_info_user(void)
