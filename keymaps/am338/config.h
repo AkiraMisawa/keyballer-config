@@ -49,11 +49,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #if defined(KEYBOARD_keyball_keyballplus) && !defined(KEYBALL_MODEL)
 #    define KEYBALL_MODEL 39
 #endif
-// The secondary half's OLED shows ミサワ instead of the Keyball logo:
-// misawa_font.c is Keyball's logo font with the logo glyphs redrawn. QMK puts
-// the keymap folder on the include path, so the bare file name is found.
+// The secondary half's OLED shows a candy icon and ミサワ instead of the
+// Keyball logo: misawa_font.c is Keyball's logo font with the logo glyphs
+// redrawn and the icon's glyphs added at the end (up to 0xD2). QMK puts the
+// keymap folder on the include path, so the bare file name is found.
 #undef OLED_FONT_H
 #define OLED_FONT_H "misawa_font.c"
+#undef OLED_FONT_END
+#define OLED_FONT_END 0xD2
 
 #define RGBLIGHT_EFFECT_RAINBOW_MOOD
 #define RGBLIGHT_EFFECT_STATIC_GRADIENT

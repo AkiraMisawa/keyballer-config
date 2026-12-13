@@ -1,6 +1,7 @@
 // am338's OLED font: Yowkees/keyball's lib/logofont/logofont.c with the
-// Keyball logo (0x80 ~ 0xAF) redrawn as ミサワ, which oledkit shows on the
-// secondary half. Everything else is as in that file.
+// Keyball logo (0x80 ~ 0xAF) redrawn as ミサワ and a candy icon added after
+// Keyball's own glyphs (0xC4 ~ 0xD2), which keymap.c shows on the secondary
+// half. Everything else is as in that file.
 //
 // Copyright 2024 MURAOKA Taro (aka KoRoN, @kaoriya): Other glyphs
 //
@@ -222,5 +223,55 @@ const unsigned char font[] PROGMEM = {
   0x21, 0x00, 0x0F, 0x30, 0x0F, 0x00, //   "DIV" in 2 chars indicate "divider"
   0x3E, 0x09, 0x3E, 0x00, 0x3F, 0x06, // C2, C3:
   0x3F, 0x00, 0x3F, 0x20, 0x20, 0x00, //   "AML" in 2 chars
+
+  ///////////////////////////////////////////////////////////////////////////
+  // The candy icon left of ミサワ (0xC4 ~ 0xD2): a 30 x 24 picture in three
+  // rows of 5 glyphs, laid out like the picture above. # lit:
+  //
+  //   ........#####....#####........
+  //   .......##..###..###..##.......
+  //   ......#......####......#......
+  //   .....##..##...##...##..##.....
+  //   .....##.####..##..####.##.....
+  //   .....##.####..##..####.##.....
+  //   #....##..##...##...##..##....#
+  //   ###...#......####......#...###
+  //   ..###..##..###..###..##..###..
+  //   ....##..#####....#####..##....
+  //   .....####............####.....
+  //   ......##..............##......
+  //   .#....##....#...#.....##....#.
+  //   .###..##...#.#..#.....##..###.
+  //   ...####...#...#.#.#....####...
+  //   .....##....###.####....##.....
+  //   ......##...#.#........##......
+  //   ......##...###.###....##......
+  //   .......#...#.#.#.#....#.......
+  //   ......###..##..#.#...###......
+  //   ....##..#..#.#.###...#..##....
+  //   .####....##........##....####.
+  //   ##........###....###........##
+  //   ............######............
+
+  // Row 1/3 (0xC4 ~ 0xC8)
+  0xC0, 0x80, 0x80, 0x00, 0x00, 0x78,
+  0xFC, 0x02, 0x33, 0x79, 0x79, 0x33,
+  0x03, 0x86, 0xFC, 0xFC, 0x86, 0x03,
+  0x33, 0x79, 0x79, 0x33, 0x02, 0xFC,
+  0x78, 0x00, 0x00, 0x80, 0x80, 0xC0,
+
+  // Row 2/3 (0xC9 ~ 0xCD)
+  0x00, 0x30, 0x21, 0x61, 0x43, 0xC6,
+  0xFC, 0x3D, 0x07, 0x02, 0x42, 0xA3,
+  0x93, 0xA1, 0x40, 0x80, 0xF1, 0x83,
+  0xC3, 0x02, 0x02, 0x07, 0x3D, 0xFC,
+  0xC6, 0x43, 0x61, 0x21, 0x30, 0x00,
+
+  // Row 3/3 (0xCE ~ 0xD2)
+  0x40, 0x60, 0x20, 0x20, 0x30, 0x10,
+  0x0B, 0x0F, 0x18, 0x20, 0x60, 0x5F,
+  0xCA, 0x97, 0x80, 0x9E, 0x92, 0xDE,
+  0x40, 0x60, 0x20, 0x18, 0x0F, 0x0B,
+  0x10, 0x30, 0x20, 0x20, 0x60, 0x40,
 };
 // clang-format on

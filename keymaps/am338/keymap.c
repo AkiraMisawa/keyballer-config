@@ -691,6 +691,24 @@ void keyboard_post_init_user(void)
 
 #include "lib/oledkit/oledkit.h"
 
+// The secondary half: the candy icon (0xC4 ~ 0xD2, 5 glyphs a row) left of
+// ミサワ (0x80 ~ 0xAF, 16 glyphs a row), both drawn in misawa_font.c.
+void oledkit_render_logo_user(void)
+{
+  for (uint8_t y = 0; y < 3; y++)
+  {
+    for (uint8_t x = 0; x < 5; x++)
+    {
+      oled_write_char((char)(0xC4 + y * 5 + x), false);
+    }
+    for (uint8_t x = 0; x < 16; x++)
+    {
+      oled_write_char((char)(0x80 + y * 16 + x), false);
+    }
+    oled_advance_page(false);
+  }
+}
+
 void oledkit_render_info_user(void)
 {
   keyball_oled_render_keyinfo();
