@@ -32,10 +32,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 // are sent as the UK keys that type them. Off at power-up.
 //
 // JIS mode (JIS_TOGG on L3): for a computer that reads this keyboard as a
-// Japanese (JIS) one. Every symbol that sits elsewhere on JIS is sent as the
-// JIS key that types it, so the keys type what the US legends say. On by
-// itself on a Mac, off elsewhere; JIS_TOGG switches it until unplugged. UK and
-// JIS mode are never on together.
+// Japanese (JIS) one, such as a remote Windows desktop set to JIS. Every
+// symbol that sits elsewhere on JIS is sent as the JIS key that types it, so
+// the keys type what the US legends say. Off at power-up, on a Mac too: a Mac
+// takes this keyboard as a US one. JIS_TOGG switches it until unplugged. UK
+// and JIS mode are never on together.
 
 #include QMK_KEYBOARD_H
 #include "quantum.h"
@@ -78,12 +79,7 @@ static bool uk_mode = false;
 #  define JIS_MAC_BACKSLASH A(KC_INT3)
 #endif
 
-// JIS mode: -1 follows the host (on for a Mac), 0 off, 1 on (set by JIS_TOGG).
-static int8_t jis_choice = -1;
-static bool jis_mode(void)
-{
-  return jis_choice < 0 ? is_mac : jis_choice == 1;
-}
+static bool jis_mode = false;
 
 // The JIS key, with Shift or Option, that types the character a US key types
 // (`key`, with Shift when `shift`); 0 when it is the same key on JIS.
@@ -171,7 +167,7 @@ static bool process_jis_symbol(uint16_t keycode, keyrecord_t *record)
 
   const uint8_t mods = get_mods();
   const uint8_t oneshot = get_oneshot_mods();
-  if (!jis_mode() || ((mods | oneshot) & MOD_MASK_ALT))
+  if (!jis_mode || ((mods | oneshot) & MOD_MASK_ALT))
   {
     return true;
   }
@@ -451,8 +447,10 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record)
     if (record->event.pressed)
     {
       uk_mode = !uk_mode;
-      // JIS mode goes off with UK mode on, and follows the host again after.
-      jis_choice = uk_mode ? 0 : -1;
+      if (uk_mode)
+      {
+        jis_mode = false;
+      }
     }
     return false;
   }
@@ -461,8 +459,8 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record)
   {
     if (record->event.pressed)
     {
-      jis_choice = jis_mode() ? 0 : 1;
-      if (jis_choice == 1)
+      jis_mode = !jis_mode;
+      if (jis_mode)
       {
         uk_mode = false;
       }
@@ -718,7 +716,7 @@ void oledkit_render_info_user(void)
     oled_write_P(PSTR(" ?  "), false);
     break;
   }
-  oled_write_P(uk_mode ? PSTR(" UK  ") : jis_mode() ? PSTR(" JIS ") : PSTR("     "), false);
+  oled_write_P(uk_mode ? PSTR(" UK  ") : jis_mode ? PSTR(" JIS ") : PSTR("     "), false);
   oled_write_P(PSTR("Layer:"), false);
   oled_write(get_u8_str(get_highest_layer(layer_state), ' '), false);
 }
