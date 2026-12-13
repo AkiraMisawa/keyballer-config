@@ -691,22 +691,19 @@ void keyboard_post_init_user(void)
 
 #include "lib/oledkit/oledkit.h"
 
-// The secondary half: the candy icon (0xC4 ~ 0xD2, 5 glyphs a row) left of
-// ミサワ (0x80 ~ 0xAF, 16 glyphs a row), both drawn in misawa_font.c.
+// The secondary half: the picture of the candy icon and ミサワ in
+// misawa_font.c, 4 rows of 21 glyphs (0x80 ~ 0xAF, then 0xC4 ~ 0xE7).
 void oledkit_render_logo_user(void)
 {
-  for (uint8_t y = 0; y < 3; y++)
+  for (uint8_t row = 0; row < 4; row++)
   {
     // 21 glyphs fill the line and QMK moves on to the next one by itself, so
-    // each row sets the cursor instead of advancing (which skipped a line).
-    oled_set_cursor(0, y);
-    for (uint8_t x = 0; x < 5; x++)
+    // each row sets the cursor instead of advancing (which would skip a line).
+    oled_set_cursor(0, row);
+    for (uint8_t column = 0; column < 21; column++)
     {
-      oled_write_char((char)(0xC4 + y * 5 + x), false);
-    }
-    for (uint8_t x = 0; x < 16; x++)
-    {
-      oled_write_char((char)(0x80 + y * 16 + x), false);
+      const uint8_t n = row * 21 + column;
+      oled_write_char((char)(n < 48 ? 0x80 + n : 0xC4 - 48 + n), false);
     }
   }
 }

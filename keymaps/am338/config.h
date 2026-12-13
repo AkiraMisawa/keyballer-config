@@ -51,12 +51,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #endif
 // The secondary half's OLED shows a candy icon and ミサワ instead of the
 // Keyball logo: misawa_font.c is Keyball's logo font with the logo glyphs
-// redrawn and the icon's glyphs added at the end (up to 0xD2). QMK puts the
-// keymap folder on the include path, so the bare file name is found.
+// redrawn and the rest of the picture added at the end (up to 0xE7). QMK puts
+// the keymap folder on the include path, so the bare file name is found.
 #undef OLED_FONT_H
 #define OLED_FONT_H "misawa_font.c"
 #undef OLED_FONT_END
-#define OLED_FONT_END 0xD2
+#define OLED_FONT_END 0xE7
 
 #define RGBLIGHT_EFFECT_RAINBOW_MOOD
 #define RGBLIGHT_EFFECT_STATIC_GRADIENT
