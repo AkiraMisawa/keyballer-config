@@ -697,6 +697,9 @@ void oledkit_render_logo_user(void)
 {
   for (uint8_t y = 0; y < 3; y++)
   {
+    // 21 glyphs fill the line and QMK moves on to the next one by itself, so
+    // each row sets the cursor instead of advancing (which skipped a line).
+    oled_set_cursor(0, y);
     for (uint8_t x = 0; x < 5; x++)
     {
       oled_write_char((char)(0xC4 + y * 5 + x), false);
@@ -705,7 +708,6 @@ void oledkit_render_logo_user(void)
     {
       oled_write_char((char)(0x80 + y * 16 + x), false);
     }
-    oled_advance_page(false);
   }
 }
 
