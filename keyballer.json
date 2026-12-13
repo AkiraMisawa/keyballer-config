@@ -65,6 +65,9 @@
         "ALT_T(KC_Q)": {
           "mac": "LGUI_T(KC_Q)"
         },
+        "C(KC_W)": {
+          "mac": "G(KC_W)"
+        },
         "LALT_T(KC_LNG2)": {
           "windows": "KC_LCTL"
         },

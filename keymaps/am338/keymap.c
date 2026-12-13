@@ -424,6 +424,17 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record)
     return true;
   }
 
+  case C(KC_W):
+  {
+    // Closes the tab: Ctrl+W, or Command+W on Mac. Sent whole on press, so that
+    // a change of OS between press and release cannot leave a key held.
+    if (record->event.pressed)
+    {
+      tap_code16(is_mac ? G(KC_W) : C(KC_W));
+    }
+    return false;
+  }
+
   case SCRSHOT_AREA:
   {
     if (record->event.pressed)
