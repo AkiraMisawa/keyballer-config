@@ -709,6 +709,14 @@ void oledkit_render_logo_user(void)
   }
 }
 
+// Keyball's oledkit turns the secondary half's OLED by 180 degrees, which
+// shows ミサワ upside down on the left half. Like the info on the right half,
+// it reads the right way up unturned.
+oled_rotation_t oled_init_user(oled_rotation_t rotation)
+{
+  return rotation;
+}
+
 void oledkit_render_info_user(void)
 {
   keyball_oled_render_keyinfo();
