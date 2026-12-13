@@ -51,7 +51,7 @@ enum custom_keycodes
   JIS_TOGG,                          // JIS mode on / off
 };
 
-// Left thumb row, keys 2 and 3. Mac: tap Eisu / Kana, hold Option.
+// Left thumb row, keys 2 and 3. Mac: tap Eisu / Kana, hold Option / Command.
 // Windows: plain Ctrl / Alt (see process_record_user and get_tapping_term).
 #define TH_EISU LALT_T(KC_LNG2)
 #define TH_KANA LALT_T(KC_LNG1)
@@ -362,8 +362,9 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record)
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record)
 {
-  // Remember what was pressed so the release matches even if the OS changes.
-  static bool q_hold_is_cmd;
+  // The held keys that gave Command (bit 1 Q, bit 2 Kana), so that the
+  // release matches the press even if the OS changes in between.
+  static uint8_t cmd_holds;
 
   if (!process_jis_symbol(keycode, record) || !process_uk_symbol(keycode, record))
   {
@@ -372,16 +373,25 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record)
 
   switch (keycode)
   {
+  case TH_KANA:
+    // Windows: no IME key on tap.
+    if (!is_mac && record->tap.count)
+    {
+      return false;
+    }
+    // fall through
   case ALT_T(KC_Q):
   {
-    // Holding Q gives Command on Mac instead of Option. Taps are left to QMK.
+    // Holding Q or Kana gives Command on Mac instead of Option. Taps are left
+    // to QMK.
     if (record->tap.count == 0)
     {
+      const uint8_t key = keycode == TH_KANA ? 2 : 1;
       if (record->event.pressed)
       {
-        q_hold_is_cmd = is_mac;
+        cmd_holds = is_mac ? cmd_holds | key : cmd_holds & ~key;
       }
-      if (q_hold_is_cmd)
+      if (cmd_holds & key)
       {
         if (record->event.pressed)
         {
@@ -398,18 +408,13 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record)
   }
 
   case TH_EISU:
-  case TH_KANA:
   {
     if (is_mac)
     {
       return true;
     }
-    // Windows: no IME keys on tap, and the Eisu key holds Ctrl instead of Alt.
-    if (record->tap.count)
-    {
-      return false;
-    }
-    if (keycode == TH_EISU)
+    // Windows: no IME key on tap, and the key holds Ctrl instead of Alt.
+    if (record->tap.count == 0)
     {
       if (record->event.pressed)
       {
@@ -419,9 +424,8 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record)
       {
         unregister_code(KC_LCTL);
       }
-      return false;
     }
-    return true;
+    return false;
   }
 
   case C(KC_W):

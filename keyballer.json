@@ -72,7 +72,8 @@
           "windows": "KC_LCTL"
         },
         "LALT_T(KC_LNG1)": {
-          "windows": "KC_LALT"
+          "windows": "KC_LALT",
+          "mac": "LGUI_T(KC_LNG1)"
         }
       }
     }
