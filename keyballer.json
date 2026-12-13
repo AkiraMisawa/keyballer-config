@@ -51,7 +51,8 @@
         },
         "SCRSHOT_FULL": {
           "en": "Full shot",
-          "ja": "全画面スクショ"
+          "ja": "全画面スクショ",
+          "windows": "KC_NO"
         },
         "UK_TOGG": {
           "en": "UK mode",
@@ -60,6 +61,15 @@
         "JIS_TOGG": {
           "en": "JIS mode",
           "ja": "JISモード"
+        },
+        "ALT_T(KC_Q)": {
+          "mac": "LGUI_T(KC_Q)"
+        },
+        "LALT_T(KC_LNG2)": {
+          "windows": "KC_LCTL"
+        },
+        "LALT_T(KC_LNG1)": {
+          "windows": "KC_LALT"
         }
       }
     }
